@@ -1,17 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.0.0-beta24@dd176fea31111bd265da61b56595277324eee515">
-  <file src="src/Event/AbstractAggregateEvent.php">
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[AbstractAggregateEvent]]></code>
-      <code><![CDATA[AbstractAggregateEvent]]></code>
-    </PropertyNotSetInConstructor>
-  </file>
-  <file src="src/Event/AbstractEvent.php">
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[$action]]></code>
-      <code><![CDATA[$target]]></code>
-    </PropertyNotSetInConstructor>
-  </file>
+<files psalm-version="7.24.0@a04057e888a9dbe29d4f9213b78385d56dc4f37a">
   <file src="src/Event/Property/Action.php">
     <ImmutableDependency>
       <code><![CDATA[Action]]></code>
