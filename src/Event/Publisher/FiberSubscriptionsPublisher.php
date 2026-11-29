@@ -11,6 +11,8 @@ use LesDomain\Event\Event;
 
 /**
  * @psalm-mutable
+ *
+ * @deprecated move to MiddlewarePublisher
  */
 final class FiberSubscriptionsPublisher extends AbstractSubscriptionsListener
 {

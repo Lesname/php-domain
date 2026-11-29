@@ -10,6 +10,8 @@ use LesDomain\Event\Listener\Listener;
 
 /**
  * @psalm-mutable
+ *
+ * @deprecated
  */
 abstract class AbstractSubscriptionsListener implements Publisher
 {
