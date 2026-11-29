@@ -8,8 +8,5 @@
       <code><![CDATA[$request->getHeaderLine('user-agent')]]></code>
       <code><![CDATA[$request->getServerParams()]]></code>
     </ImpureMethodCall>
-    <MixedAssignment>
-      <code><![CDATA[$spamDetection]]></code>
-    </MixedAssignment>
   </file>
 </files>
