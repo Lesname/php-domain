@@ -6,7 +6,6 @@ namespace LesDomain\Event\Publisher;
 
 use RuntimeException;
 use LesDomain\Event\Event;
-use LesDomain\Event\Listener\Listener;
 use LesDomain\Event\Publisher\Middleware\Handler\MiddlewareHandler;
 
 /**
