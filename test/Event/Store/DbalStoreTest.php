@@ -25,7 +25,7 @@ final class DbalStoreTest extends TestCase
         $target = new Target('fiz');
         $action = new Action('bar');
         $parameters = ['foo' => 'biz'];
-        $on = MilliTimestamp::now();
+        $on = new MilliTimestamp(1);
         $headers = new Headers();
 
         $event = new class ($on, $headers) extends AbstractEvent
