@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace LesDomain\Event\Publisher;
 
 use ReflectionClass;
+use SplPriorityQueue;
+use ReflectionException;
 use Psr\Container\ContainerInterface;
 use LesDomain\Event\Publisher\Middleware\Handler\MiddlewareHandler;
 
@@ -19,24 +21,42 @@ final class MiddlewarePublisherFactory
         $settings = $config[MiddlewarePublisher::class];
         assert(is_array($settings['handlers']));
 
-        return new MiddlewarePublisher(
-            array_map(
-                function (mixed $handlerClass) use ($container): MiddlewareHandler {
-                    assert(is_string($handlerClass));
-                    assert(is_subclass_of($handlerClass, MiddlewareHandler::class));
+        // @phpstan-ignore argument.type
+        return new MiddlewarePublisher($this->getHandlers($container, $settings['handlers']));
+    }
 
-                    return (new ReflectionClass($handlerClass))
-                        ->newLazyProxy(
-                            static function () use ($container, $handlerClass): MiddlewareHandler {
-                                $handler = $container->get($handlerClass);
-                                assert($handler instanceof MiddlewareHandler);
+    /**
+     * @param array<mixed> $handlers
+     *
+     * @return array<MiddlewareHandler>
+     *
+     * @throws ReflectionException
+     */
+    private function getHandlers(ContainerInterface $container, array $handlers): iterable
+    {
+        $queue = new SplPriorityQueue();
 
-                                return $handler;
-                            }
-                        );
-                },
-                $settings['handlers'],
-            )
-        );
+        foreach ($handlers as $handlerSetting) {
+            assert(is_array($handlerSetting));
+            assert(is_int($handlerSetting['prio']));
+            assert(is_string($handlerSetting['class']));
+            assert(is_subclass_of($handlerSetting['class'], MiddlewareHandler::class));
+
+            $queue->insert(
+                (new ReflectionClass($handlerSetting['class']))
+                    ->newLazyProxy(
+                        static function () use ($container, $handlerSetting): MiddlewareHandler {
+                            $handler = $container->get($handlerSetting['class']);
+                            assert($handler instanceof MiddlewareHandler);
+
+                            return $handler;
+                        }
+                    ),
+                $handlerSetting['prio'],
+            );
+        }
+
+        // @phpstan-ignore return.type
+        return iterator_to_array($queue, false);
     }
 }

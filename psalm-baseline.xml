@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <files psalm-version="7.24.0@a04057e888a9dbe29d4f9213b78385d56dc4f37a">
+  <file src="src/Config/ConfigProvider.php">
+    <DeprecatedClass>
+      <code><![CDATA[Publisher\AbstractSubscriptionsPublisherFactory::class]]></code>
+      <code><![CDATA[Publisher\FiberSubscriptionsPublisher::class]]></code>
+    </DeprecatedClass>
+  </file>
   <file src="src/Event/Property/Headers.php">
     <ImpureMethodCall>
       <code><![CDATA[$request->getAttribute('identity')]]></code>
@@ -8,5 +14,16 @@
       <code><![CDATA[$request->getHeaderLine('user-agent')]]></code>
       <code><![CDATA[$request->getServerParams()]]></code>
     </ImpureMethodCall>
+  </file>
+  <file src="src/Event/Publisher/AbstractSubscriptionsPublisherFactory.php">
+    <DeprecatedClass>
+      <code><![CDATA[class-string<AbstractSubscriptionsListener>]]></code>
+      <code><![CDATA[new $name($subscriptions)]]></code>
+    </DeprecatedClass>
+  </file>
+  <file src="src/Event/Publisher/FiberSubscriptionsPublisher.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractSubscriptionsListener]]></code>
+    </DeprecatedClass>
   </file>
 </files>
