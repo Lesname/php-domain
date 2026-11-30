@@ -11,6 +11,9 @@ use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
+/**
+ * @deprecated
+ */
 final class AbstractSubscriptionsPublisherFactory
 {
     public const CONFIG_KEY = 'eventSubscriptions';

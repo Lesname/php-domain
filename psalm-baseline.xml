@@ -1,45 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.0.0-beta19@7e751c06a756fa64dc4c759c09fe4a173afcb433">
-  <file src="src/Event/AbstractAggregateEvent.php">
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[AbstractAggregateEvent]]></code>
-      <code><![CDATA[AbstractAggregateEvent]]></code>
-    </PropertyNotSetInConstructor>
+<files psalm-version="7.24.0@a04057e888a9dbe29d4f9213b78385d56dc4f37a">
+  <file src="src/Config/ConfigProvider.php">
+    <DeprecatedClass>
+      <code><![CDATA[Publisher\AbstractSubscriptionsPublisherFactory::class]]></code>
+      <code><![CDATA[Publisher\FiberSubscriptionsPublisher::class]]></code>
+    </DeprecatedClass>
   </file>
-  <file src="src/Event/AbstractEvent.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-      <code><![CDATA[Override]]></code>
-      <code><![CDATA[Override]]></code>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[$action]]></code>
-      <code><![CDATA[$target]]></code>
-    </PropertyNotSetInConstructor>
+  <file src="src/Event/Listener/AbstractDbalDelegateListener.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractDelegateListener]]></code>
+      <code><![CDATA[parent::handle($event)]]></code>
+    </DeprecatedClass>
   </file>
-  <file src="src/Event/Event.php">
-    <MissingAbstractPureAnnotation>
-      <code><![CDATA[getParameters]]></code>
-    </MissingAbstractPureAnnotation>
+  <file src="src/Event/Listener/AbstractMappedMiddlewareListener.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractMiddlewareListener]]></code>
+      <code><![CDATA[new MappedMiddlewareHandler($this->getHandlersMap())]]></code>
+    </DeprecatedClass>
   </file>
-  <file src="src/Event/Listener/AbstractDelegateListener.php">
-    <MissingPureAnnotation>
-      <code><![CDATA[handle]]></code>
-    </MissingPureAnnotation>
+  <file src="src/Event/Listener/AbstractMiddlewareListener.php">
+    <DeprecatedInterface>
+      <code><![CDATA[array<MiddlewareHandler>]]></code>
+    </DeprecatedInterface>
   </file>
-  <file src="src/Event/Listener/Listener.php">
-    <MissingAbstractPureAnnotation>
-      <code><![CDATA[handle]]></code>
-    </MissingAbstractPureAnnotation>
+  <file src="src/Event/Listener/Middleware/Handler/DbalTransactionMiddlewareHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[DbalTransactionMiddlewareHandler]]></code>
+    </DeprecatedInterface>
   </file>
-  <file src="src/Event/Property/Action.php">
-    <MixedArgument>
-      <code><![CDATA[$classname]]></code>
-    </MixedArgument>
-    <MixedAssignment>
-      <code><![CDATA[$classname]]></code>
-    </MixedAssignment>
+  <file src="src/Event/Listener/Middleware/Handler/MappedMiddlewareHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[MappedMiddlewareHandler]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Event/Property/Headers.php">
     <ImpureMethodCall>
@@ -49,30 +41,17 @@
       <code><![CDATA[$request->getHeaderLine('user-agent')]]></code>
       <code><![CDATA[$request->getServerParams()]]></code>
     </ImpureMethodCall>
-    <MixedAssignment>
-      <code><![CDATA[$spamDetection]]></code>
-    </MixedAssignment>
+  </file>
+  <file src="src/Event/Publisher/AbstractSubscriptionsPublisherFactory.php">
+    <DeprecatedClass>
+      <code><![CDATA[class-string<AbstractSubscriptionsListener>]]></code>
+      <code><![CDATA[new $name($subscriptions)]]></code>
+      <code><![CDATA[new LazyContainerListener($container, $listener)]]></code>
+    </DeprecatedClass>
   </file>
   <file src="src/Event/Publisher/FiberSubscriptionsPublisher.php">
-    <ImmutableDependency>
-      <code><![CDATA[FiberSubscriptionsPublisher]]></code>
-    </ImmutableDependency>
-    <ImpureFunctionCall>
-      <code><![CDATA[publish]]></code>
-    </ImpureFunctionCall>
-  </file>
-  <file src="src/Event/Publisher/Publisher.php">
-    <MissingAbstractPureAnnotation>
-      <code><![CDATA[getSubscriptions]]></code>
-      <code><![CDATA[publish]]></code>
-    </MissingAbstractPureAnnotation>
-  </file>
-  <file src="src/Identifier/Generator/IdentifierGenerator.php">
-    <MissingAbstractPureAnnotation>
-      <code><![CDATA[generate]]></code>
-    </MissingAbstractPureAnnotation>
-    <MissingInterfaceImmutableAnnotation>
-      <code><![CDATA[IdentifierGenerator]]></code>
-    </MissingInterfaceImmutableAnnotation>
+    <DeprecatedClass>
+      <code><![CDATA[AbstractSubscriptionsListener]]></code>
+    </DeprecatedClass>
   </file>
 </files>

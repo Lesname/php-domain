@@ -12,6 +12,8 @@ use Doctrine\DBAL\Connection;
 
 /**
  * @psalm-mutable
+ *
+ * @deprecated
  */
 abstract class AbstractDbalDelegateListener extends AbstractDelegateListener
 {

@@ -9,6 +9,8 @@ use LesDomain\Event\Event;
 
 /**
  * @psalm-mutable
+ *
+ * @deprecated
  */
 abstract class AbstractDelegateListener implements Listener
 {

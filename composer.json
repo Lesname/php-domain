@@ -2,10 +2,11 @@
   "name": "lesname/domain",
   "license": "MIT",
   "require": {
-    "php": "^8.5.0",
+    "php": "^8.6.0",
+
     "ext-mbstring": "*",
 
-    "lesname/value-object": "^0.7.0",
+    "lesname/value-object": "^0.8.0",
 
     "doctrine/dbal": "^4.0.0",
 
@@ -17,7 +18,7 @@
 
     "phpunit/phpunit": "^13.0.0",
 
-    "vimeo/psalm": "^7.0.0-beta19",
+    "vimeo/psalm": "^7.0.0",
 
     "phpstan/phpstan": "^2.0.0",
     "phpstan/extension-installer": "^1.4.0",

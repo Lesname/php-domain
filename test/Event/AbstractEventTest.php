@@ -20,7 +20,7 @@ final class AbstractEventTest extends TestCase
     public function testParameters(): void
     {
         $id = new Identifier('33793b65-ce94-4c9f-80f5-bd26ecc78d25');
-        $on = MilliTimestamp::now();
+        $on = new MilliTimestamp(1);
         $headers = new Headers();
 
         $e = new class ($id, $on, $headers) extends AbstractEvent {
@@ -49,7 +49,7 @@ final class AbstractEventTest extends TestCase
     public function testJson(): void
     {
         $id = new Identifier('33793b65-ce94-4c9f-80f5-bd26ecc78d25');
-        $on = MilliTimestamp::now();
+        $on = new MilliTimestamp(1);
         $headers = new Headers();
 
         $e = new class ($id, $on, $headers) extends AbstractEvent {
