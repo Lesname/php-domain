@@ -10,6 +10,9 @@ use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
+/**
+ * @deprecated replaced with ReflectionClass::newLazyProxy
+ */
 final class LazyContainerListener implements Listener
 {
     private ?Listener $proxiedListener = null;
