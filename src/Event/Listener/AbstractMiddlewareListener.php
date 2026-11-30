@@ -8,6 +8,9 @@ use Override;
 use LesDomain\Event\Event;
 use LesDomain\Event\Listener\Middleware\Handler\MiddlewareHandler;
 
+/**
+ * @deprecated
+ */
 abstract class AbstractMiddlewareListener implements Listener
 {
     #[Override]

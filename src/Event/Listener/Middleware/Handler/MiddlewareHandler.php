@@ -8,6 +8,8 @@ use LesDomain\Event\Event;
 
 /**
  * @psalm-mutable
+ *
+ * @deprecated
  */
 interface MiddlewareHandler
 {

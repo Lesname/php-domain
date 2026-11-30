@@ -8,6 +8,9 @@ use Override;
 use RuntimeException;
 use LesDomain\Event\Event;
 
+/**
+ * @deprecated
+ */
 final class MappedMiddlewareHandler implements MiddlewareHandler
 {
     /**

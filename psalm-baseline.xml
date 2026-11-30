@@ -6,6 +6,33 @@
       <code><![CDATA[Publisher\FiberSubscriptionsPublisher::class]]></code>
     </DeprecatedClass>
   </file>
+  <file src="src/Event/Listener/AbstractDbalDelegateListener.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractDelegateListener]]></code>
+      <code><![CDATA[parent::handle($event)]]></code>
+    </DeprecatedClass>
+  </file>
+  <file src="src/Event/Listener/AbstractMappedMiddlewareListener.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractMiddlewareListener]]></code>
+      <code><![CDATA[new MappedMiddlewareHandler($this->getHandlersMap())]]></code>
+    </DeprecatedClass>
+  </file>
+  <file src="src/Event/Listener/AbstractMiddlewareListener.php">
+    <DeprecatedInterface>
+      <code><![CDATA[array<MiddlewareHandler>]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Listener/Middleware/Handler/DbalTransactionMiddlewareHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[DbalTransactionMiddlewareHandler]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Listener/Middleware/Handler/MappedMiddlewareHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[MappedMiddlewareHandler]]></code>
+    </DeprecatedInterface>
+  </file>
   <file src="src/Event/Property/Headers.php">
     <ImpureMethodCall>
       <code><![CDATA[$request->getAttribute('identity')]]></code>
@@ -19,6 +46,7 @@
     <DeprecatedClass>
       <code><![CDATA[class-string<AbstractSubscriptionsListener>]]></code>
       <code><![CDATA[new $name($subscriptions)]]></code>
+      <code><![CDATA[new LazyContainerListener($container, $listener)]]></code>
     </DeprecatedClass>
   </file>
   <file src="src/Event/Publisher/FiberSubscriptionsPublisher.php">

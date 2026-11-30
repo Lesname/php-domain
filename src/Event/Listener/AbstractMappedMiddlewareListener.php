@@ -10,6 +10,9 @@ use ReflectionException;
 use LesDomain\Event\Event;
 use LesDomain\Event\Listener\Middleware\Handler\MappedMiddlewareHandler;
 
+/**
+ * @deprecated
+ */
 abstract class AbstractMappedMiddlewareListener extends AbstractMiddlewareListener
 {
     /**
