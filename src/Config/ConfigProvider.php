@@ -18,20 +18,28 @@ use LesDomain\Event\Publisher\Middleware\Handler;
 final class ConfigProvider
 {
     /**
+     * @param class-string<IdentifierGenerator> $useIdentifierGenerator
+     * @param class-string<Publisher\Publisher> $usePublisher
+     * @param class-string<Store\Store> $useStore
+     */
+    public function __construct(
+        private readonly string $useIdentifierGenerator = Uuid7IdentifierGenerator::class,
+        private readonly string $usePublisher = Publisher\MiddlewarePublisher::class,
+        private readonly string $useStore = Store\DbalStore::class,
+        private readonly bool $enableDbalTransaction = true,
+    ) {}
+
+    /**
      * @return array<string, mixed>
-     *
-     * @psalm-pure
      */
     public function __invoke(): array
     {
         return [
             'dependencies' => [
                 'aliases' => [
-                    Store\Store::class => Store\DbalStore::class,
-
-                    Publisher\Publisher::class => Publisher\MiddlewarePublisher::class,
-
-                    IdentifierGenerator::class => Uuid7IdentifierGenerator::class,
+                    IdentifierGenerator::class => $this->useIdentifierGenerator,
+                    Publisher\Publisher::class => $this->usePublisher,
+                    Store\Store::class => $this->useStore,
                 ],
                 'invokables' => [
                     Uuid6IdentifierGenerator::class => Uuid6IdentifierGenerator::class,
@@ -49,11 +57,22 @@ final class ConfigProvider
                 ],
             ],
             MiddlewarePublisher::class => [
-                'handlers' => [
-                    ['class' => Handler\DbalTransactionalMiddlewareHandler::class, 'prio' => 9],
-                    ['class' => Handler\FiberDelegateMiddlewareHandler::class, 'prio' => 0],
-                ],
+                'handlers' => $this->getHandlers(),
             ],
         ];
+    }
+
+    /**
+     * @return array<array{class: class-string<Handler\MiddlewareHandler>, prio: int}>
+     */
+    private function getHandlers(): array
+    {
+        $handlers = [['class' => Handler\FiberDelegateMiddlewareHandler::class, 'prio' => 0]];
+
+        if ($this->enableDbalTransaction) {
+            $handlers[] = ['class' => Handler\DbalTransactionalMiddlewareHandler::class, 'prio' => 9];
+        }
+
+        return $handlers;
     }
 }
