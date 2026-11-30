@@ -23,8 +23,6 @@ final class AbstractSubscriptionsPublisherFactory
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
-     *
-     * @psalm-suppress MixedAssignment from foreach
      */
     public function __invoke(ContainerInterface $container, string $name): Publisher
     {
