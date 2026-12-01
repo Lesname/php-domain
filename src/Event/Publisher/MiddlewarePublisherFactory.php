@@ -32,7 +32,7 @@ final class MiddlewarePublisherFactory
      *
      * @throws ReflectionException
      */
-    private function getHandlers(ContainerInterface $container, array $handlers): iterable
+    private function getHandlers(ContainerInterface $container, array $handlers): array
     {
         $queue = new SplPriorityQueue();
 
