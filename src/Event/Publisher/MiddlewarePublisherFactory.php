@@ -21,7 +21,6 @@ final class MiddlewarePublisherFactory
         $settings = $config[MiddlewarePublisher::class];
         assert(is_array($settings['handlers']));
 
-        // @phpstan-ignore argument.type
         return new MiddlewarePublisher($this->getHandlers($container, $settings['handlers']));
     }
 
