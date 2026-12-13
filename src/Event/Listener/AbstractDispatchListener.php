@@ -29,7 +29,7 @@ abstract class AbstractDispatchListener implements Listener
     }
 
     /**
-     * @return array<string, callable(Event $event): void>
+     * @return array<string, callable(mixed $event): void>
      *
      * @psalm-external-mutation-free
      */
