@@ -29,9 +29,9 @@ abstract class AbstractDispatchListener implements Listener
     }
 
     /**
-     * @return array<string, callable(mixed $event): void>
+     * @return array<string, callable>
      *
-     * @psalm-external-mutation-free
+     * @psalm-return array<class-string<Event>, callable($event): void>
      */
     abstract protected function getHandlerMap(): array;
 
