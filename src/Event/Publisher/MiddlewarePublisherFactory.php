@@ -48,7 +48,11 @@ final class MiddlewarePublisherFactory
                             $handler = $container->get($handlerSetting['class']);
                             assert($handler instanceof MiddlewareHandler);
 
-                            return $handler;
+                            $refClass = new ReflectionClass($handler);
+
+                            return $refClass->isUninitializedLazyObject($handler)
+                                ? $refClass->initializeLazyObject($handler)
+                                : $handler;
                         }
                     ),
                 $handlerSetting['prio'],
