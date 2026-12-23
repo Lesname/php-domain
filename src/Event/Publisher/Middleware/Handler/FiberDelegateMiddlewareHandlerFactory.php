@@ -25,23 +25,35 @@ final class FiberDelegateMiddlewareHandlerFactory
             assert(is_string($listenerClass) && is_subclass_of($listenerClass, Listener::class));
             assert(is_iterable($events));
 
-            $listenerClass = (new ReflectionClass($listenerClass))
-                ->newLazyProxy(
-                    static function () use ($container, $listenerClass): Listener {
-                        $listener = $container->get($listenerClass);
-                        assert($listener instanceof Listener);
-
-                        return $listener;
-                    }
-                );
+            $listener = $this->getListener($container, $listenerClass);
 
             foreach ($events as $event) {
                 assert(is_string($event) && is_subclass_of($event, Event::class));
 
-                $subscriptions[$event][] = $listenerClass;
+                $subscriptions[$event][] = $listener;
             }
         }
 
         return new FiberDelegateMiddlewareHandler($subscriptions);
+    }
+
+    /**
+     * @param class-string<Listener> $class
+     */
+    private function getListener(ContainerInterface $container, string $class): Listener
+    {
+        return (new ReflectionClass($class))
+            ->newLazyProxy(
+                static function () use ($container, $class): Listener {
+                    $listener = $container->get($class);
+                    assert($listener instanceof Listener);
+
+                    $refClass = new ReflectionClass($listener);
+
+                    return $refClass->isUninitializedLazyObject($listener)
+                        ? $refClass->initializeLazyObject($listener)
+                        : $listener;
+                }
+            );
     }
 }
