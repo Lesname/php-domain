@@ -11,6 +11,9 @@ use LesValueObject\String\Exception\TooShort;
 use LesValueObject\String\Format\Exception\NotFormat;
 use LesValueObject\String\Format\Resource\Identifier;
 
+/**
+ * @deprecated moved to resource library
+ */
 final class Uuid6IdentifierGenerator implements IdentifierGenerator
 {
     /**

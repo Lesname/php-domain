@@ -8,6 +8,8 @@ use LesValueObject\String\Format\Resource\Identifier;
 
 /**
  * @psalm-mutable
+ *
+ * @deprecated moved to resource library
  */
 interface IdentifierGenerator
 {

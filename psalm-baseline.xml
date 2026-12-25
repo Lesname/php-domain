@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.24.0@a04057e888a9dbe29d4f9213b78385d56dc4f37a">
+<files psalm-version="7.39.0@81e867be53721eb12530d1e42155c5a5263e07a6">
   <file src="src/Config/ConfigProvider.php">
     <DeprecatedClass>
       <code><![CDATA[Publisher\AbstractSubscriptionsPublisherFactory::class]]></code>
       <code><![CDATA[Publisher\FiberSubscriptionsPublisher::class]]></code>
+      <code><![CDATA[Uuid6IdentifierGenerator::class]]></code>
+      <code><![CDATA[Uuid6IdentifierGenerator::class]]></code>
+      <code><![CDATA[Uuid7IdentifierGenerator::class]]></code>
+      <code><![CDATA[Uuid7IdentifierGenerator::class]]></code>
+      <code><![CDATA[Uuid7IdentifierGenerator::class]]></code>
     </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[IdentifierGenerator::class]]></code>
+      <code><![CDATA[class-string<IdentifierGenerator>]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Event/Listener/AbstractDbalDelegateListener.php">
     <DeprecatedClass>
@@ -53,5 +62,15 @@
     <DeprecatedClass>
       <code><![CDATA[AbstractSubscriptionsListener]]></code>
     </DeprecatedClass>
+  </file>
+  <file src="src/Identifier/Generator/Uuid6IdentifierGenerator.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Uuid6IdentifierGenerator]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Identifier/Generator/Uuid7IdentifierGenerator.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Uuid7IdentifierGenerator]]></code>
+    </DeprecatedInterface>
   </file>
 </files>
