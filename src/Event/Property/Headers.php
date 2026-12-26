@@ -19,6 +19,8 @@ use LesValueObject\String\Format\Exception\UnknownVersion;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated
  */
 final class Headers extends AbstractCompositeValueObject
 {

@@ -14,6 +14,8 @@ use LesDomain\Event\Publisher\Middleware\Handler;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated
  */
 final class ConfigProvider
 {
@@ -23,7 +25,6 @@ final class ConfigProvider
      * @param class-string<Store\Store> $useStore
      */
     public function __construct(
-        // @phpstan-ignore parameter.deprecatedInterface,classConstant.deprecatedClass
         private readonly string $useIdentifierGenerator = Uuid7IdentifierGenerator::class,
         private readonly string $usePublisher = Publisher\MiddlewarePublisher::class,
         private readonly string $useStore = Store\DbalStore::class,
@@ -38,21 +39,17 @@ final class ConfigProvider
         return [
             'dependencies' => [
                 'aliases' => [
-                    // @phpstan-ignore-next-line classConstant.deprecatedClass
                     IdentifierGenerator::class => $this->useIdentifierGenerator,
                     Publisher\Publisher::class => $this->usePublisher,
                     Store\Store::class => $this->useStore,
                 ],
                 'invokables' => [
-                    // @phpstan-ignore-next-line classConstant.deprecatedClass
                     Uuid6IdentifierGenerator::class => Uuid6IdentifierGenerator::class,
-                    // @phpstan-ignore-next-line classConstant.deprecatedClass
                     Uuid7IdentifierGenerator::class => Uuid7IdentifierGenerator::class,
                 ],
                 'factories' => [
                     Store\DbalStore::class => Store\DbalStoreFactory::class,
 
-                    // @phpstan-ignore-next-line classConstant.deprecatedClass
                     Publisher\FiberSubscriptionsPublisher::class => Publisher\AbstractSubscriptionsPublisherFactory::class,
                     Publisher\MiddlewarePublisher::class => Publisher\MiddlewarePublisherFactory::class,
 

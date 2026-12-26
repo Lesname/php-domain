@@ -12,6 +12,8 @@ use LesValueObject\Number\Int\Date\MilliTimestamp;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated
  */
 abstract class AbstractEvent implements Event
 {

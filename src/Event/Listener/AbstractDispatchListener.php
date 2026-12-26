@@ -10,6 +10,9 @@ use ReflectionException;
 use LesDomain\Event\Event;
 use LesDomain\Event\Listener\Exception\NoHandler;
 
+/**
+ * @deprecated
+ */
 abstract class AbstractDispatchListener implements Listener
 {
     /**

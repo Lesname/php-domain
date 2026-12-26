@@ -10,6 +10,8 @@ use Exception;
  * @psalm-immutable
  *
  * @psalm-suppress MutableDependency base dependency
+ *
+ * @deprecated
  */
 abstract class AbstractException extends Exception
 {

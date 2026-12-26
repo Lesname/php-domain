@@ -9,6 +9,9 @@ use LesDomain\Event\Event;
 use Psr\Container\ContainerInterface;
 use LesDomain\Event\Listener\Listener;
 
+/**
+ * @deprecated
+ */
 final class FiberDelegateMiddlewareHandlerFactory
 {
     public const string CONFIG_KEY = 'eventSubscriptions';

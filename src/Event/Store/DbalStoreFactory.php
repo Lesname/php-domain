@@ -8,6 +8,9 @@ use Doctrine\DBAL\Connection;
 use Psr\Container\ContainerInterface;
 use LesDomain\Event\Publisher\Publisher;
 
+/**
+ * @deprecated
+ */
 final class DbalStoreFactory
 {
     public function __invoke(ContainerInterface $container): DbalStore

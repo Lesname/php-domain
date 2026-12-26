@@ -11,6 +11,9 @@ use JsonException;
 use LesDomain\Event\Event;
 use LesDomain\Event\Publisher\Publisher;
 
+/**
+ * @deprecated
+ */
 final class DbalStore implements Store
 {
     /**

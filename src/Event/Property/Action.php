@@ -12,6 +12,8 @@ use LesValueObject\String\Format\AbstractRegexStringFormatValueObject;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated
  */
 final class Action extends AbstractRegexStringFormatValueObject
 {

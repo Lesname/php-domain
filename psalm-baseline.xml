@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.39.0@81e867be53721eb12530d1e42155c5a5263e07a6">
+<files psalm-version="7.53.0@8a37f4d68a3b2cc32d908da091b6000a968485ec">
   <file src="src/Config/ConfigProvider.php">
     <DeprecatedClass>
+      <code><![CDATA[Handler\DbalTransactionalMiddlewareHandler::class]]></code>
+      <code><![CDATA[Handler\DbalTransactionalMiddlewareHandler::class]]></code>
+      <code><![CDATA[Handler\DbalTransactionalMiddlewareHandlerFactory::class]]></code>
+      <code><![CDATA[Handler\FiberDelegateMiddlewareHandler::class]]></code>
+      <code><![CDATA[Handler\FiberDelegateMiddlewareHandler::class]]></code>
+      <code><![CDATA[Handler\FiberDelegateMiddlewareHandlerFactory::class]]></code>
+      <code><![CDATA[MiddlewarePublisher::class]]></code>
       <code><![CDATA[Publisher\AbstractSubscriptionsPublisherFactory::class]]></code>
       <code><![CDATA[Publisher\FiberSubscriptionsPublisher::class]]></code>
+      <code><![CDATA[Publisher\MiddlewarePublisher::class]]></code>
+      <code><![CDATA[Publisher\MiddlewarePublisher::class]]></code>
+      <code><![CDATA[Publisher\MiddlewarePublisherFactory::class]]></code>
+      <code><![CDATA[Store\DbalStore::class]]></code>
+      <code><![CDATA[Store\DbalStore::class]]></code>
+      <code><![CDATA[Store\DbalStoreFactory::class]]></code>
       <code><![CDATA[Uuid6IdentifierGenerator::class]]></code>
       <code><![CDATA[Uuid6IdentifierGenerator::class]]></code>
       <code><![CDATA[Uuid7IdentifierGenerator::class]]></code>
@@ -12,7 +25,34 @@
     </DeprecatedClass>
     <DeprecatedInterface>
       <code><![CDATA[IdentifierGenerator::class]]></code>
+      <code><![CDATA[Publisher\Publisher::class]]></code>
+      <code><![CDATA[Store\Store::class]]></code>
+      <code><![CDATA[array<array{class: class-string<Handler\MiddlewareHandler>, prio: int}>]]></code>
       <code><![CDATA[class-string<IdentifierGenerator>]]></code>
+      <code><![CDATA[class-string<Publisher\Publisher>]]></code>
+      <code><![CDATA[class-string<Store\Store>]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/AbstractAggregateEvent.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractEvent]]></code>
+      <code><![CDATA[Headers]]></code>
+      <code><![CDATA[parent::__construct($occurredOn, $headers)]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[AbstractAggregateEvent]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/AbstractEvent.php">
+    <DeprecatedClass>
+      <code><![CDATA[Action]]></code>
+      <code><![CDATA[Action::fromClassname($this::class)]]></code>
+      <code><![CDATA[Headers]]></code>
+      <code><![CDATA[Target]]></code>
+      <code><![CDATA[Target::fromClassname($this::class)]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[AbstractEvent]]></code>
     </DeprecatedInterface>
   </file>
   <file src="src/Event/Listener/AbstractDbalDelegateListener.php">
@@ -20,29 +60,97 @@
       <code><![CDATA[AbstractDelegateListener]]></code>
       <code><![CDATA[parent::handle($event)]]></code>
     </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[AbstractDbalDelegateListener]]></code>
+      <code><![CDATA[Event]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Listener/AbstractDelegateListener.php">
+    <DeprecatedInterface>
+      <code><![CDATA[AbstractDelegateListener]]></code>
+      <code><![CDATA[Event]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Listener/AbstractDispatchListener.php">
+    <DeprecatedClass>
+      <code><![CDATA[new NoHandler($event)]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[AbstractDispatchListener]]></code>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[array<class-string<Event>, callable($event): void>]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Event/Listener/AbstractMappedMiddlewareListener.php">
     <DeprecatedClass>
       <code><![CDATA[AbstractMiddlewareListener]]></code>
       <code><![CDATA[new MappedMiddlewareHandler($this->getHandlersMap())]]></code>
     </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[AbstractMappedMiddlewareListener]]></code>
+      <code><![CDATA[array<string, callable(Event $event): void>]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Event/Listener/AbstractMiddlewareListener.php">
     <DeprecatedInterface>
+      <code><![CDATA[AbstractMiddlewareListener]]></code>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[Event]]></code>
       <code><![CDATA[array<MiddlewareHandler>]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Listener/Exception/NoHandler.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractException]]></code>
+      <code><![CDATA[parent::__construct(
+            sprintf(
+                'No handler for event "%s"',
+                $event::class,
+            ),
+        )]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[Event]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Listener/LazyContainerListener.php">
+    <DeprecatedInterface>
+      <code><![CDATA[?Listener]]></code>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[LazyContainerListener]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Listener/Listener.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Event]]></code>
     </DeprecatedInterface>
   </file>
   <file src="src/Event/Listener/Middleware/Handler/DbalTransactionMiddlewareHandler.php">
     <DeprecatedInterface>
       <code><![CDATA[DbalTransactionMiddlewareHandler]]></code>
+      <code><![CDATA[Event]]></code>
     </DeprecatedInterface>
   </file>
   <file src="src/Event/Listener/Middleware/Handler/MappedMiddlewareHandler.php">
     <DeprecatedInterface>
+      <code><![CDATA[Event]]></code>
       <code><![CDATA[MappedMiddlewareHandler]]></code>
+      <code><![CDATA[array<string, callable(Event $event): void>]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Listener/Middleware/Handler/MiddlewareHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[callable(Event $event): void]]></code>
     </DeprecatedInterface>
   </file>
   <file src="src/Event/Property/Headers.php">
+    <DeprecatedClass>
+      <code><![CDATA[?SpamDetection]]></code>
+      <code><![CDATA[?SpamDetection]]></code>
+      <code><![CDATA[SpamDetection::Detected]]></code>
+      <code><![CDATA[SpamDetection::tryFrom($spamDetection)]]></code>
+    </DeprecatedClass>
     <ImpureMethodCall>
       <code><![CDATA[$request->getAttribute('identity')]]></code>
       <code><![CDATA[$request->getAttribute('spamDetection')]]></code>
@@ -51,17 +159,128 @@
       <code><![CDATA[$request->getServerParams()]]></code>
     </ImpureMethodCall>
   </file>
+  <file src="src/Event/Publisher/AbstractSubscriptionsListener.php">
+    <DeprecatedInterface>
+      <code><![CDATA[AbstractSubscriptionsListener]]></code>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[array<class-string<Event>, array<Listener>>]]></code>
+      <code><![CDATA[array<class-string<Event>, array<Listener>>]]></code>
+      <code><![CDATA[array<class-string<Event>, array<Listener>>]]></code>
+      <code><![CDATA[array<class-string<Event>, array<Listener>>]]></code>
+      <code><![CDATA[iterable<Listener>]]></code>
+    </DeprecatedInterface>
+  </file>
   <file src="src/Event/Publisher/AbstractSubscriptionsPublisherFactory.php">
     <DeprecatedClass>
       <code><![CDATA[class-string<AbstractSubscriptionsListener>]]></code>
       <code><![CDATA[new $name($subscriptions)]]></code>
       <code><![CDATA[new LazyContainerListener($container, $listener)]]></code>
     </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[Event::class]]></code>
+      <code><![CDATA[Listener::class]]></code>
+      <code><![CDATA[Publisher]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Event/Publisher/FiberSubscriptionsPublisher.php">
     <DeprecatedClass>
       <code><![CDATA[AbstractSubscriptionsListener]]></code>
     </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[FiberSubscriptionsPublisher]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Publisher/Middleware/Handler/DbalTransactionalMiddlewareHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[DbalTransactionalMiddlewareHandler]]></code>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[callable(Event $event): void]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Publisher/Middleware/Handler/DbalTransactionalMiddlewareHandlerFactory.php">
+    <DeprecatedClass>
+      <code><![CDATA[DbalTransactionalMiddlewareHandler]]></code>
+      <code><![CDATA[new DbalTransactionalMiddlewareHandler($db)]]></code>
+    </DeprecatedClass>
+  </file>
+  <file src="src/Event/Publisher/Middleware/Handler/FiberDelegateMiddlewareHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[FiberDelegateMiddlewareHandler]]></code>
+      <code><![CDATA[Listener]]></code>
+      <code><![CDATA[array<class-string<Event>, array<Listener>>]]></code>
+      <code><![CDATA[array<class-string<Event>, array<Listener>>]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Publisher/Middleware/Handler/FiberDelegateMiddlewareHandlerFactory.php">
+    <DeprecatedClass>
+      <code><![CDATA[FiberDelegateMiddlewareHandler]]></code>
+      <code><![CDATA[new FiberDelegateMiddlewareHandler($subscriptions)]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[Event::class]]></code>
+      <code><![CDATA[Listener]]></code>
+      <code><![CDATA[Listener]]></code>
+      <code><![CDATA[Listener::class]]></code>
+      <code><![CDATA[class-string<Listener>]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Publisher/Middleware/Handler/MiddlewareHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[callable(Event $event): void]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Publisher/MiddlewarePublisher.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[MiddlewarePublisher]]></code>
+      <code><![CDATA[array<MiddlewareHandler>]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Publisher/MiddlewarePublisherFactory.php">
+    <DeprecatedClass>
+      <code><![CDATA[MiddlewarePublisher]]></code>
+      <code><![CDATA[MiddlewarePublisher::class]]></code>
+      <code><![CDATA[MiddlewarePublisher::class]]></code>
+      <code><![CDATA[new MiddlewarePublisher($this->getHandlers($container, $settings['handlers']))]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[MiddlewareHandler]]></code>
+      <code><![CDATA[MiddlewareHandler::class]]></code>
+      <code><![CDATA[array<MiddlewareHandler>]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Publisher/Publisher.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[array<class-string<Event>, array<Listener>>]]></code>
+      <code><![CDATA[array<class-string<Event>, array<Listener>>]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Store/DbalStore.php">
+    <DeprecatedInterface>
+      <code><![CDATA[DbalStore]]></code>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[Event]]></code>
+      <code><![CDATA[Publisher]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Store/DbalStoreFactory.php">
+    <DeprecatedClass>
+      <code><![CDATA[DbalStore]]></code>
+      <code><![CDATA[new DbalStore($connection, $publisher)]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[Publisher::class]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Event/Store/Store.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Event]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Identifier/Generator/Uuid6IdentifierGenerator.php">
     <DeprecatedInterface>
