@@ -10,6 +10,9 @@ use LesDomain\Event\Event;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Connection;
 
+/**
+ * @deprecated
+ */
 final class DbalTransactionalMiddlewareHandler implements MiddlewareHandler
 {
     public function __construct(private readonly Connection $db)

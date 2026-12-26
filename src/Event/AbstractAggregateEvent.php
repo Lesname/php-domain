@@ -10,6 +10,8 @@ use LesValueObject\String\Format\Resource\Identifier;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated
  */
 abstract class AbstractAggregateEvent extends AbstractEvent
 {

@@ -9,6 +9,8 @@ use LesValueObject\Enum\Helper\EnumValueHelper;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated
  */
 enum SpamDetection: string implements EnumValueObject
 {

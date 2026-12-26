@@ -9,6 +9,8 @@ use LesDomain\Exception\AbstractException;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated
  */
 final class NoHandler extends AbstractException
 {

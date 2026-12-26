@@ -9,6 +9,8 @@ use LesDomain\Event\Listener\Listener;
 
 /**
  * @psalm-mutable
+ *
+ * @deprecated
  */
 interface Publisher
 {

@@ -7,6 +7,9 @@ namespace LesDomain\Event\Publisher\Middleware\Handler;
 use Doctrine\DBAL\Connection;
 use Psr\Container\ContainerInterface;
 
+/**
+ * @deprecated
+ */
 final class DbalTransactionalMiddlewareHandlerFactory
 {
     public function __invoke(ContainerInterface $container): DbalTransactionalMiddlewareHandler

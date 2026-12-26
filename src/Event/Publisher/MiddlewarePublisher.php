@@ -10,6 +10,8 @@ use LesDomain\Event\Publisher\Middleware\Handler\MiddlewareHandler;
 
 /**
  * @psalm-mutable
+ *
+ * @deprecated
  */
 final class MiddlewarePublisher implements Publisher
 {

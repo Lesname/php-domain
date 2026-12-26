@@ -10,6 +10,9 @@ use Throwable;
 use LesDomain\Event\Event;
 use LesDomain\Event\Listener\Listener;
 
+/**
+ * @deprecated
+ */
 final class FiberDelegateMiddlewareHandler implements MiddlewareHandler
 {
     /**

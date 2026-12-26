@@ -6,6 +6,9 @@ namespace LesDomain\Event\Publisher\Middleware\Handler;
 
 use LesDomain\Event\Event;
 
+/**
+ * @deprecated
+ */
 interface MiddlewareHandler
 {
     /**

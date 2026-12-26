@@ -14,6 +14,8 @@ use LesDomain\Event\Publisher\Middleware\Handler;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated
  */
 final class ConfigProvider
 {
@@ -48,7 +50,6 @@ final class ConfigProvider
                 'factories' => [
                     Store\DbalStore::class => Store\DbalStoreFactory::class,
 
-                    // @phpstan-ignore-next-line
                     Publisher\FiberSubscriptionsPublisher::class => Publisher\AbstractSubscriptionsPublisherFactory::class,
                     Publisher\MiddlewarePublisher::class => Publisher\MiddlewarePublisherFactory::class,
 

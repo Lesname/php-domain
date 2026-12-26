@@ -10,6 +10,9 @@ use ReflectionException;
 use Psr\Container\ContainerInterface;
 use LesDomain\Event\Publisher\Middleware\Handler\MiddlewareHandler;
 
+/**
+ * @deprecated
+ */
 final class MiddlewarePublisherFactory
 {
     public function __invoke(ContainerInterface $container): MiddlewarePublisher
